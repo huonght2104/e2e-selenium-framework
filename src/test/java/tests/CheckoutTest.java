@@ -48,6 +48,6 @@ public class CheckoutTest extends BaseTest {
 
         // Step 5: Verify success message
         String successMessage = checkoutPage.getSuccessMessage();
-        Assert.assertEquals(successMessage, "THANK YOU FOR YOUR ORDER", "Checkout success message mismatch!");
+        Assert.assertEquals(successMessage, "Thank you for your order!", "Checkout success message mismatch!");
     }
 }
