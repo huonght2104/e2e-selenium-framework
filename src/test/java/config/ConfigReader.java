@@ -36,9 +36,25 @@ public class ConfigReader {
         return Boolean.parseBoolean(properties.getProperty("headless", "false"));
     }
 
-    // Lấy baseUrl theo môi trường (mặc định QA)
+    // Lấy environment từ file config.properties
+    public Environment getEnvironment() {
+        String env = properties.getProperty("environment", "QA").toUpperCase();
+        return Environment.valueOf(env);
+    }
+
+    // Lấy baseUrl theo environment
     public String getBaseUrl() {
-        return properties.getProperty("baseUrl.qa", "https://www.google.com");
+        Environment env = getEnvironment();
+        switch (env) {
+            case DEV:
+                return properties.getProperty("baseUrl.dev", "http://localhost:8080/");
+            case QA:
+                return properties.getProperty("baseUrl.qa", "https://www.saucedemo.com/");
+            case STAGING:
+                return properties.getProperty("baseUrl.staging", "https://staging.saucedemo.com/");
+            default:
+                return "https://www.saucedemo.com/";
+        }
     }
 
     // Lấy timeout (số giây chờ mặc định cho explicit wait)

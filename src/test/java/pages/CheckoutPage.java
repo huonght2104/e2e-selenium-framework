@@ -20,21 +20,20 @@ public class CheckoutPage {
     public void fillInformation(String firstName, String lastName, String postalCode) {
         logger.info("Điền thông tin checkout: " + firstName + " " + lastName + ", PostalCode: " + postalCode);
 
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        // Chờ field first-name xuất hiện
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        // Chờ field first-name xuất hiện rồi nhập
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("first-name"))).sendKeys(firstName);
-        driver.findElement(By.id("last-name")).sendKeys(lastName);
-        driver.findElement(By.id("postal-code")).sendKeys(postalCode);
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("last-name"))).sendKeys(lastName);
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("postal-code"))).sendKeys(postalCode);
 
         logger.info("Click nút Continue");
-        driver.findElement(By.id("continue")).click();
+        wait.until(ExpectedConditions.elementToBeClickable(By.id("continue"))).click();
     }
 
     // Hoàn tất checkout
     public void finishCheckout() {
         logger.info("Click nút Finish để hoàn tất checkout");
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        // Chờ nút Finish có thể click
         wait.until(ExpectedConditions.elementToBeClickable(By.id("finish"))).click();
         logger.info("Checkout đã hoàn tất");
     }
@@ -43,5 +42,6 @@ public class CheckoutPage {
     public String getSuccessMessage() {
         logger.info("Lấy thông báo thành công sau khi checkout");
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(By.className("complete-header"))).getText();
     }
 }

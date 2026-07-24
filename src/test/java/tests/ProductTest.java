@@ -1,5 +1,6 @@
 package tests;
 
+import base.BaseTest;   // thêm import này để nhận BaseTest
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.LoginPage;
@@ -12,7 +13,7 @@ public class ProductTest extends BaseTest {
     public void testAddSingleProductToCart() {
         // Step 1: Login with valid user
         LoginPage loginPage = new LoginPage(driver);
-        loginPage.loginAs("standard_user", "secret_sauce");
+        loginPage.login("standard_user", "secret_sauce"); // dùng đúng method login
 
         // Step 2: Add product to cart
         ProductPage productPage = new ProductPage(driver);
@@ -30,7 +31,7 @@ public class ProductTest extends BaseTest {
     public void testAddMultipleProductsToCart() {
         // Step 1: Login
         LoginPage loginPage = new LoginPage(driver);
-        loginPage.loginAs("standard_user", "secret_sauce");
+        loginPage.login("standard_user", "secret_sauce");
 
         // Step 2: Add multiple products
         ProductPage productPage = new ProductPage(driver);

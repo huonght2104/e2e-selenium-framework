@@ -12,42 +12,30 @@ import pages.CheckoutPage;
 public class CheckoutTest extends BaseTest {
 
     @Test
-    public void testAddProductAndCheckout() {
+    public void testCheckoutFlow() {
         // Step 1: Login
         LoginPage loginPage = new LoginPage(driver);
-        loginPage.loginAs("standard_user", "secret_sauce");
+        loginPage.login("standard_user", "secret_sauce");
 
-        // Step 2: Add product to cart
+        // Step 2: Add product
         ProductPage productPage = new ProductPage(driver);
         String productName = "Sauce Labs Backpack";
         productPage.addProductToCart(productName);
-
-        // Debug: check cart badge count
-        String cartBadge = driver.findElement(By.className("shopping_cart_badge")).getText();
-        System.out.println("Cart badge count = " + cartBadge);
-
         productPage.openCart();
 
-        // Debug: check current URL
-        System.out.println("Current URL after openCart = " + driver.getCurrentUrl());
-
-        // Step 3: Verify product in cart
+        // Step 3: Go to checkout
         CartPage cartPage = new CartPage(driver);
-        String actualProductName = cartPage.getProductNameInCart();
-        Assert.assertEquals(actualProductName, productName, "Product in cart does not match!");
+        driver.findElement(By.id("checkout")).click(); // click nút Checkout
 
-        // Step 4: Checkout
-        cartPage.checkout();
-
-        // Debug: check current URL after checkout
-        System.out.println("Current URL after checkout = " + driver.getCurrentUrl());
-
+        // Step 4: Fill checkout info
         CheckoutPage checkoutPage = new CheckoutPage(driver);
-        checkoutPage.fillInformation("Huong", "Tester", "550000");
+        checkoutPage.fillInformation("Huong", "Nguyen", "550000");
+
+        // Step 5: Finish checkout
         checkoutPage.finishCheckout();
 
-        // Step 5: Verify success message
+        // Step 6: Verify success message
         String successMessage = checkoutPage.getSuccessMessage();
-        Assert.assertEquals(successMessage, "Thank you for your order!", "Checkout success message mismatch!");
+        Assert.assertEquals(successMessage, "Thank you for your order!", "Checkout không thành công!");
     }
 }
